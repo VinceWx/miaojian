@@ -8,6 +8,8 @@
 
 フロントエンドだけで動く履歴書エディタと A4 組版ツール。実際のページ分割プレビュー、WYSIWYG 編集、印刷できるベクター PDF へのワンクリック書き出し。
 
+**オンライン版：<https://miaojian.gxdq.top/>**
+
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
 
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vue.js&logoColor=white)
@@ -84,6 +86,8 @@
 - 液体ガラスのナビゲーション（スクロールでカプセル化）、ドット背景、文字圧力アニメーション、サイドのアンカーナビ、TOP へ戻るボタン
 
 ## はじめに
+
+環境構築なしで今すぐ試せます：**<https://miaojian.gxdq.top/>**
 
 必要な環境：Node.js >= 18、pnpm >= 9
 

@@ -8,6 +8,8 @@
 
 A front-end-only resume editor and A4 typesetting tool: true paginated preview, WYSIWYG editing, one-click export to a printable vector PDF.
 
+**Live demo: <https://miaojian.gxdq.top/>**
+
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
 
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vue.js&logoColor=white)
@@ -84,6 +86,8 @@ MiaoJian exists to fix exactly that — **every page you see in the preview is t
 - Liquid-glass navbar (collapses into a pill on scroll), dot-field background, text-pressure heading, side anchor nav, back-to-top
 
 ## Getting started
+
+Don't want to set anything up? Just open the hosted version: **<https://miaojian.gxdq.top/>**
 
 Requirements: Node.js >= 18, pnpm >= 9
 

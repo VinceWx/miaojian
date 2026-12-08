@@ -8,6 +8,8 @@
 
 纯前端的简历编辑与 A4 排版工具：真实分页预览、所见即所得编辑、一键导出可打印的矢量 PDF。
 
+**在线预览：<https://miaojian.gxdq.top/>**
+
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
 
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vue.js&logoColor=white)
@@ -84,6 +86,8 @@
 - 液态玻璃导航（滚动后收成胶囊）、点阵背景、文字压力动效、左侧锚点导航、回到顶部
 
 ## 快速开始
+
+不想装环境？直接打开在线版即可：**<https://miaojian.gxdq.top/>**
 
 环境要求：Node.js >= 18，pnpm >= 9
 
