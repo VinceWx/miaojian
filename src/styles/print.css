@@ -1,0 +1,98 @@
+/* ------------------------------------------------------------------ *
+ * 打印样式：把离屏渲染的页面节点按 A4 精确输出
+ * ------------------------------------------------------------------ */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .app-shell,
+  .nav-wrap,
+  .site__main,
+  .site-footer,
+  .export-overlay,
+  .n-modal-container,
+  .n-message-container,
+  .n-notification-container {
+    display: none !important;
+  }
+
+  /* 编辑器页的外层容器只是布局壳：打印时必须塌缩成普通块并放开裁剪，
+     否则 100dvh + overflow:hidden 会把导出内容裁掉或挤出空白页 */
+  .site,
+  .ed-page {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  /* 测量容器不打印（measure() 已对隐藏容器做保护，不会因此重新分页） */
+  .measure-host {
+    display: none !important;
+  }
+
+  /* 编辑器主体整体不打印：导出根节点是它的兄弟节点 */
+  .ed-body,
+  .ed-top,
+  .mobile-tabs {
+    display: none !important;
+  }
+
+  /* 测量容器不能在打印时被隐藏：一旦 display:none，高度归零会触发重新分页，
+     导致导出内容塌缩成一页。它本来就定位在屏幕外且 visibility:hidden，不会印到纸上。 */
+  .measure-host {
+    position: absolute !important;
+    left: -99999px !important;
+    top: 0 !important;
+    width: 850px !important;
+  }
+
+  .export-root {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    z-index: auto !important;
+    pointer-events: auto !important;
+  }
+
+  .export-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .export-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  /* 850px 设计稿 → A4 物理宽度（210mm = 793.7px @96dpi） */
+  .export-page .r-page {
+    transform: scale(0.9338);
+    transform-origin: top left;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

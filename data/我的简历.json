@@ -1,0 +1,443 @@
+{
+  "id": "resume_mxdc9ara_3bzm56",
+  "name": "我的简历",
+  "updatedAt": "2026-12-07T14:04:08.984Z",
+  "style": {
+    "themeId": "asu",
+    "density": "compact",
+    "fontFamily": "system",
+    "fontSize": 11,
+    "lineHeight": 1.42,
+    "gapScale": 0.4,
+    "contentPaddingX": 8,
+    "safeMarginMm": 5,
+    "headerHeight": 0,
+    "footerHeight": 14,
+    "showHeader": false,
+    "showFooter": true,
+    "bodyPaddingTop": 4,
+    "bodyPaddingBottom": 0,
+    "firstPageExtraTop": 6,
+    "overrides": {}
+  },
+  "header": {
+    "title": "我的简历",
+    "rows": [
+      {
+        "id": "row_mxdc9ara_3cn2kd",
+        "icon": {
+          "key": "github"
+        },
+        "link": {
+          "text": "github.com/你的账号",
+          "url": "https://github.com/"
+        },
+        "text": "| 一句话个人定位"
+      },
+      {
+        "id": "row_mxdc9ara_3d1hus",
+        "icon": {
+          "key": "email"
+        },
+        "link": null,
+        "text": "you@example.com"
+      },
+      {
+        "id": "row_mxdc9ara_3et9s7",
+        "icon": {
+          "key": "phone"
+        },
+        "link": null,
+        "text": "138-0000-0000"
+      },
+      {
+        "id": "row_mxdc9ara_3fjxxx",
+        "icon": {
+          "key": "school"
+        },
+        "link": null,
+        "text": "学校 · 专业 · 2023 - 2027"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "sec_mxdc9ara_1xsrrx",
+      "title": "实习经历",
+      "hidden": false,
+      "children": [
+        {
+          "id": "blk_mxdc9ara_1zy6k8",
+          "noBreak": false,
+          "pageBreakBefore": false,
+          "type": "list",
+          "items": [
+            {
+              "id": "li_mxdc9ara_1yer1b",
+              "text": "<strong>一句话亮点：</strong>用一句可量化的话概括你在实习期间最有代表性的产出（例：主导 X 项目从 0 到 1，效率提升 40%）。",
+              "children": [],
+              "noBreak": false,
+              "pageBreakBefore": false
+            }
+          ]
+        },
+        {
+          "id": "exp_mxdc9ara_2b29m6",
+          "kind": "exp",
+          "header": {
+            "chips": [
+              {
+                "id": "chip_mxdc9ara_20u6i3",
+                "type": "link",
+                "text": "github.com/你的项目",
+                "url": "https://github.com/"
+              },
+              {
+                "id": "chip_mxdc9ara_21er8z",
+                "type": "badge",
+                "left": "stars 1k",
+                "right": "forks 100"
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "blk_mxdc9ara_2axkcb",
+              "noBreak": false,
+              "pageBreakBefore": false,
+              "type": "list",
+              "items": [
+                {
+                  "id": "li_mxdc9ara_22nwvo",
+                  "text": "<strong>项目简介：</strong>一句话说清项目是什么、解决什么问题、技术栈与规模。",
+                  "children": [],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                },
+                {
+                  "id": "li_mxdc9ara_2897n5",
+                  "text": "<strong>我的职责：</strong>作为核心作者之一，主导了以下工作",
+                  "children": [
+                    {
+                      "id": "li_mxdc9ara_23cpgj",
+                      "text": "<strong>架构升级：</strong>描述你做的架构改动，以及为什么这么改。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    },
+                    {
+                      "id": "li_mxdc9ara_26qzo4",
+                      "text": "<strong>核心链路：</strong>拆成 2-3 个子项，每项写清「做法 + 结果」。",
+                      "children": [
+                        {
+                          "id": "li_mxdc9ara_242agt",
+                          "text": "<strong>子模块 A：</strong>具体实现与关键取舍。",
+                          "children": [],
+                          "noBreak": false,
+                          "pageBreakBefore": false
+                        },
+                        {
+                          "id": "li_mxdc9ara_25g4ml",
+                          "text": "<strong>子模块 B：</strong>具体实现与关键取舍。",
+                          "children": [],
+                          "noBreak": false,
+                          "pageBreakBefore": false
+                        }
+                      ],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    },
+                    {
+                      "id": "li_mxdc9ara_27hizm",
+                      "text": "<strong>工程化：</strong>测试、监控、部署、文档等配套建设。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    }
+                  ],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                },
+                {
+                  "id": "li_mxdc9ara_29quwk",
+                  "text": "<strong>成果与指标：</strong>用数字说话（通过率、耗时、成本、覆盖率等）。",
+                  "children": [],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                }
+              ]
+            }
+          ],
+          "noBreak": false,
+          "pageBreakBefore": false
+        },
+        {
+          "id": "exp_mxdc9ara_2wd5a1",
+          "kind": "exp",
+          "header": {
+            "chips": [
+              {
+                "id": "chip_mxdc9ara_2c7lly",
+                "type": "brand",
+                "text": "公司名称",
+                "color": "#ff2c55",
+                "icon": {
+                  "key": "douyin"
+                }
+              },
+              {
+                "id": "chip_mxdc9ara_2de6hk",
+                "type": "tag",
+                "text": "部门/方向",
+                "tone": "gray"
+              },
+              {
+                "id": "chip_mxdc9ara_2e7jg8",
+                "type": "tag",
+                "text": "岗位",
+                "tone": "blue"
+              },
+              {
+                "id": "chip_mxdc9ara_2f55wr",
+                "type": "text",
+                "text": "— 2025.12 - 2026.4"
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "blk_mxdc9ara_2gg3a1",
+              "noBreak": false,
+              "pageBreakBefore": false,
+              "type": "blockTitle",
+              "text": "项目 A | 一句话副标题说明技术方案",
+              "link": null
+            },
+            {
+              "id": "blk_mxdc9ara_2oj4u1",
+              "noBreak": false,
+              "pageBreakBefore": false,
+              "type": "list",
+              "items": [
+                {
+                  "id": "li_mxdc9ara_2jy2f0",
+                  "text": "<strong>背景与目标：</strong>",
+                  "children": [
+                    {
+                      "id": "li_mxdc9ara_2ho3sl",
+                      "text": "现状问题是什么，为什么要做。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    },
+                    {
+                      "id": "li_mxdc9ara_2i72cf",
+                      "text": "目标是什么，用什么指标衡量。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    }
+                  ],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                },
+                {
+                  "id": "li_mxdc9ara_2njglg",
+                  "text": "<strong>我的职责：</strong>项目 owner，从 0 到 1 设计并落地以下链路（CLI：<span class=\"r-code\">run</span> → <span class=\"r-code\">export</span>）：",
+                  "children": [
+                    {
+                      "id": "li_mxdc9ara_2k627q",
+                      "text": "<strong>模块一：</strong>做法与关键设计。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    },
+                    {
+                      "id": "li_mxdc9ara_2lq2vo",
+                      "text": "<strong>模块二：</strong>做法与关键设计，<strong>指标：</strong>量化结果。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    },
+                    {
+                      "id": "li_mxdc9ara_2mx30v",
+                      "text": "<strong>模块三：</strong>做法与关键设计。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    }
+                  ],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                }
+              ]
+            },
+            {
+              "id": "blk_mxdc9ara_2p0b9m",
+              "noBreak": false,
+              "pageBreakBefore": false,
+              "type": "blockTitle",
+              "text": "项目 B | 一句话副标题说明技术方案",
+              "link": null
+            },
+            {
+              "id": "blk_mxdc9ara_2vlfd8",
+              "noBreak": false,
+              "pageBreakBefore": false,
+              "type": "list",
+              "items": [
+                {
+                  "id": "li_mxdc9ara_2rhnrv",
+                  "text": "<strong>背景与目标：</strong>",
+                  "children": [
+                    {
+                      "id": "li_mxdc9ara_2qtdi1",
+                      "text": "现状问题与目标。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    }
+                  ],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                },
+                {
+                  "id": "li_mxdc9ara_2uevby",
+                  "text": "<strong>我的职责：</strong>从 0 到 1 设计并落地以下链路：",
+                  "children": [
+                    {
+                      "id": "li_mxdc9ara_2syl0t",
+                      "text": "<strong>模块一：</strong>做法与关键设计。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    },
+                    {
+                      "id": "li_mxdc9ara_2tcu8z",
+                      "text": "<strong>模块二：</strong>做法与关键设计，<strong>指标：</strong>量化结果。",
+                      "children": [],
+                      "noBreak": false,
+                      "pageBreakBefore": false
+                    }
+                  ],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                }
+              ]
+            }
+          ],
+          "noBreak": false,
+          "pageBreakBefore": false
+        }
+      ],
+      "noBreak": false,
+      "pageBreakBefore": false
+    },
+    {
+      "id": "sec_mxdc9ara_2x6kvi",
+      "title": "开源项目 & 竞赛",
+      "hidden": false,
+      "children": [
+        {
+          "id": "blk_mxdc9ara_2y0oam",
+          "noBreak": false,
+          "pageBreakBefore": false,
+          "type": "blockTitle",
+          "text": "个人项目 / 开源贡献 / 竞赛获奖",
+          "link": null
+        },
+        {
+          "id": "blk_mxdc9ara_36buo9",
+          "noBreak": false,
+          "pageBreakBefore": false,
+          "type": "list",
+          "items": [
+            {
+              "id": "li_mxdc9ara_33ts3y",
+              "text": "<strong>项目名称</strong>",
+              "children": [
+                {
+                  "id": "li_mxdc9ara_2ztxu5",
+                  "text": "<strong>背景：</strong>项目是什么，面向谁，解决什么问题。",
+                  "children": [],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                },
+                {
+                  "id": "li_mxdc9ara_30kq98",
+                  "text": "<strong>产品与链路：</strong>前端 / 后端 / AI 链路分别怎么做的。",
+                  "children": [],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                },
+                {
+                  "id": "li_mxdc9ara_31yf7o",
+                  "text": "<strong>数据与指标：</strong>注册用户、付费用户、月活、转化率等。",
+                  "children": [],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                },
+                {
+                  "id": "li_mxdc9ara_32zi7y",
+                  "text": "<strong>我的职责：</strong>你负责的部分。",
+                  "children": [],
+                  "noBreak": false,
+                  "pageBreakBefore": false
+                }
+              ],
+              "noBreak": false,
+              "pageBreakBefore": false
+            },
+            {
+              "id": "li_mxdc9ara_34n57w",
+              "text": "<strong>开源：</strong>持续贡献的社区与项目，获得的称号与奖项。",
+              "children": [],
+              "noBreak": false,
+              "pageBreakBefore": false
+            },
+            {
+              "id": "li_mxdc9ara_35nc3l",
+              "text": "<strong>竞赛：</strong>参赛作品与获奖情况。",
+              "children": [],
+              "noBreak": false,
+              "pageBreakBefore": false
+            }
+          ]
+        }
+      ],
+      "noBreak": false,
+      "pageBreakBefore": false
+    },
+    {
+      "id": "sec_mxdc9ara_37ttwi",
+      "title": "教育背景 & 技能",
+      "hidden": false,
+      "children": [
+        {
+          "id": "blk_mxdc9ara_3awpto",
+          "noBreak": false,
+          "pageBreakBefore": false,
+          "type": "list",
+          "items": [
+            {
+              "id": "li_mxdc9ara_38n40t",
+              "text": "<p><strong>学校名称</strong> · 专业 · 学历 · 时间</p>",
+              "children": [],
+              "noBreak": false,
+              "pageBreakBefore": false
+            },
+            {
+              "id": "li_mxdc9ara_39wkgg",
+              "text": "<strong>技能：</strong>语言 / 框架 / 工具 / 证书，按熟练度排序。",
+              "children": [],
+              "noBreak": false,
+              "pageBreakBefore": false
+            }
+          ]
+        }
+      ],
+      "noBreak": false,
+      "pageBreakBefore": false
+    }
+  ]
+}

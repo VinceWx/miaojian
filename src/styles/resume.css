@@ -1,0 +1,387 @@
+/* ------------------------------------------------------------------ *
+ * 简历渲染样式（复刻原版 deepseek_html_20261130_a08306.html）
+ *
+ * 所有字号都以 --r-fs 为基准等比推导，因此"正文字号"滑块
+ * 能整体放大/缩小而不破坏原版的字号层级比例。
+ * 所有颜色都走 CSS 变量，主题切换只换变量。
+ * ------------------------------------------------------------------ */
+
+.r-root {
+  font-family: var(--r-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif);
+  font-size: var(--r-fs, 14px);
+  line-height: var(--r-line-height, 1.75);
+  color: var(--r-color-text, #333);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.r-root *,
+.r-root *::before,
+.r-root *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------- 页面框架 ---------------- */
+
+.r-page {
+  position: relative;
+  width: var(--r-page-w, 850px);
+  height: var(--r-page-h, 1202px);
+  background: #fff;
+  overflow: hidden;
+}
+
+.r-page__header {
+  position: absolute;
+  left: var(--r-content-left);
+  width: var(--r-content-w);
+  top: var(--r-safe);
+  height: var(--r-header-h);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--r-color-rule);
+  font-size: calc(var(--r-fs) * 0.82);
+  line-height: 1.4;
+  color: #9aa0a6;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.r-page__header .r-page__header-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.r-page__footer {
+  position: absolute;
+  left: var(--r-content-left);
+  width: var(--r-content-w);
+  top: var(--r-footer-top);
+  height: var(--r-footer-h);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  font-size: calc(var(--r-fs) * 0.82);
+  line-height: 1.4;
+  color: #9aa0a6;
+}
+
+.r-page__body {
+  position: absolute;
+  left: var(--r-content-left);
+  width: var(--r-content-w);
+}
+
+/* ---------------- atom 容器 ---------------- */
+
+.r-atom {
+  display: flow-root;
+}
+
+/* ---------------- 头部信息区 ---------------- */
+
+.r-main-title {
+  font-size: calc(var(--r-fs) * 2);
+  font-weight: 900;
+  color: var(--r-color-title);
+  margin-bottom: calc(var(--r-gap, 1) * 20px);
+  letter-spacing: 1px;
+  line-height: 1.35;
+}
+
+.r-info-row {
+  display: flex;
+  align-items: center;
+  font-size: calc(var(--r-fs) * 0.9643);
+  margin-bottom: calc(var(--r-gap, 1) * 10px);
+  color: var(--r-color-strong);
+}
+
+.r-info-row:last-child {
+  margin-bottom: 0;
+}
+
+.r-info-row .r-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  fill: #444;
+  flex-shrink: 0;
+}
+
+.r-info-row a {
+  color: var(--r-color-strong);
+  text-decoration: none;
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.r-info-row a:hover {
+  text-decoration: underline;
+}
+
+.r-info-row .r-info-text {
+  white-space: pre-wrap;
+}
+
+/* ---------------- 章节标题 ---------------- */
+
+.r-section-title {
+  font-size: calc(var(--r-fs) * 1.4286);
+  color: var(--r-color-accent);
+  font-weight: 700;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--r-color-rule);
+}
+
+/* ---------------- 经历条目头部 ---------------- */
+
+.r-exp-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.r-brand-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: var(--r-radius);
+  font-size: calc(var(--r-fs) * 0.8929);
+  font-weight: 700;
+  color: #fff;
+}
+
+.r-brand-tag .r-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  fill: #fff;
+}
+
+.r-text-tag {
+  font-size: calc(var(--r-fs) * 0.8929);
+  font-weight: 700;
+  color: var(--r-color-tag-text);
+  background-color: var(--r-color-tag-bg);
+  padding: 2px 8px;
+  border-radius: var(--r-radius);
+}
+
+.r-text-tag.is-blue {
+  color: var(--r-color-tag-blue-text);
+  background-color: var(--r-color-tag-blue-bg);
+}
+
+.r-exp-title-text {
+  font-size: calc(var(--r-fs) * 1.1071);
+  font-weight: 700;
+  color: #222;
+}
+
+.r-exp-link {
+  font-size: calc(var(--r-fs) * 1.1071);
+  font-weight: 700;
+  color: var(--r-color-link);
+  text-decoration: none;
+}
+
+.r-exp-link:hover {
+  text-decoration: underline;
+}
+
+/* GitHub stars / forks 徽章 */
+.r-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #24292e;
+  color: #fff;
+  font-size: calc(var(--r-fs) * 0.8571);
+  border-radius: var(--r-radius);
+  overflow: hidden;
+  margin-left: 10px;
+  height: 22px;
+  vertical-align: middle;
+}
+
+.r-badge .left {
+  padding: 0 8px;
+  background-color: #586069;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.r-badge .left svg {
+  width: 12px;
+  height: 12px;
+  fill: #fff;
+}
+
+.r-badge .left span {
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.r-badge .right {
+  padding: 0 8px;
+  background-color: #24292e;
+  font-weight: 600;
+}
+
+/* ---------------- 蓝边小标题块 ---------------- */
+
+.r-block-title {
+  font-size: calc(var(--r-fs) * 1.0714);
+  font-weight: 700;
+  color: var(--r-color-strong);
+  background-color: var(--r-color-blocktitle-bg);
+  padding: calc(var(--r-gap, 1) * 5px) 10px;
+  border-left: 4px solid var(--r-color-accent);
+}
+
+/* ---------------- 列表系统 ---------------- */
+
+.r-ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.r-ul > li {
+  position: relative;
+  text-align: justify;
+}
+
+/* 列表符号用真实元素渲染（不用 ::before），
+   保证 html2canvas 导出图片时符号不会丢失 */
+.r-bullet {
+  position: absolute;
+  color: var(--r-color-text);
+  line-height: inherit;
+  user-select: none;
+}
+
+.r-ul.lv1 > li {
+  padding-left: 18px;
+}
+
+.r-ul.lv1 > li > .r-bullet {
+  left: 2px;
+  top: 0;
+  font-size: calc(var(--r-fs) * 1.1429);
+}
+
+.r-ul.lv2 > li {
+  padding-left: 18px;
+}
+
+.r-ul.lv2 > li > .r-bullet {
+  left: 2px;
+  top: -1px;
+  font-size: calc(var(--r-fs) * 0.9286);
+}
+
+.r-ul.lv3 > li {
+  padding-left: 16px;
+  color: var(--r-color-text2);
+}
+
+.r-ul.lv3 > li > .r-bullet {
+  left: 0;
+  top: 0;
+  color: var(--r-color-muted);
+}
+
+/* ---------------- 段落 ---------------- */
+
+.r-para {
+  margin: 0;
+  text-align: justify;
+}
+
+/* ---------------- 行内元素 ---------------- */
+
+.r-root strong {
+  color: var(--r-color-strong);
+  font-weight: 700;
+}
+
+.r-link {
+  color: var(--r-color-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.r-link:hover {
+  text-decoration: underline;
+}
+
+.r-code {
+  font-family: Consolas, Monaco, monospace;
+  background-color: var(--r-color-code-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: calc(var(--r-fs) * 0.9286);
+  color: var(--r-color-code);
+}
+
+/* ---------------- 编辑态高亮（仅屏幕预览，不参与导出） ---------------- */
+
+.r-root.is-interactive .r-atom {
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.12s;
+}
+
+.r-root.is-interactive .r-atom:hover {
+  background-color: rgba(47, 85, 151, 0.06);
+}
+
+.r-root.is-interactive .r-atom.is-active {
+  background-color: rgba(47, 85, 151, 0.12);
+  box-shadow: 0 0 0 1px rgba(47, 85, 151, 0.35);
+}
+
+/* ---------------- 富文本正文（由编辑器产出） ---------------- */
+
+.r-content {
+  display: inline;
+}
+
+.r-content p {
+  margin: 0;
+}
+
+.r-content > *:first-child {
+  margin-top: 0;
+}
+
+.r-content > *:last-child {
+  margin-bottom: 0;
+}
+
+.r-content ul,
+.r-content ol {
+  margin: 2px 0;
+  padding-left: 18px;
+}
+
+.r-content li {
+  margin: 0;
+}
+
+.r-content img {
+  max-height: 1.35em;
+  vertical-align: -0.25em;
+}
+
+.r-content mark {
+  padding: 0 2px;
+  border-radius: 2px;
+}

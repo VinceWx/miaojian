@@ -1,0 +1,392 @@
+/* ------------------------------------------------------------------ *
+ * 应用外壳样式（编辑器 UI）
+ * 简历本身的样式在 styles/resume.css，两者互不影响。
+ * ------------------------------------------------------------------ */
+
+:root {
+  --app-bg: #e9ecef;
+  --app-panel: #ffffff;
+  --app-panel-2: #fafbfc;
+  --app-pill: #f1f3f5;
+  --app-border: #e5e7eb;
+  --app-border-2: #eef0f3;
+  --app-text: #1f2937;
+  --app-text-2: #4b5563;
+  --app-muted: #6b7280;
+  --app-accent: #2f5597;
+  --app-accent-soft: #eef2f9;
+  --app-danger: #d03050;
+}
+
+:root[data-theme='dark'] {
+  --app-bg: #0b0d10;
+  --app-panel: #14171c;
+  --app-panel-2: #171a20;
+  --app-pill: #1e2229;
+  --app-border: #262b33;
+  --app-border-2: #20242b;
+  --app-text: #e8eaee;
+  --app-text-2: #b6bcc6;
+  --app-muted: #8b93a0;
+  --app-accent: #6ea8ff;
+  --app-accent-soft: #1b2434;
+  --app-danger: #ff6b81;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: var(--app-text);
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 编辑器外壳：高度由 .editor-page-pad 决定 */
+.app-shell--editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--app-bg);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  /* 用视口高度直接约束，避免父级链路高度不确定导致外壳被内容撑高 */
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--app-bg);
+}
+
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--app-panel);
+  border-bottom: 1px solid var(--app-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.app-toolbar__spacer {
+  flex: 1;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.editor-panel {
+  width: 460px;
+  max-width: 100%;
+  flex-shrink: 0;
+  background: var(--app-panel);
+  border-right: 1px solid var(--app-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.preview-panel {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.preview-scaler {
+  position: relative;
+  transform-origin: top left;
+}
+
+.preview-page-wrap {
+  position: relative;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  background: #fff;
+}
+
+.preview-page-wrap:last-child {
+  margin-bottom: 0;
+}
+
+.preview-page-badge {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 12px;
+  color: var(--app-muted);
+  user-select: none;
+}
+
+/* 离屏导出根节点：屏幕上看不见，导出时临时移到视口内截图 */
+.export-root {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 850px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.export-page {
+  width: 850px;
+  height: 1202px;
+  background: #fff;
+}
+
+.export-root.is-long .export-page {
+  margin-bottom: 24px;
+}
+
+body.is-exporting .app-shell {
+  visibility: hidden;
+}
+
+body.is-exporting .export-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9000;
+}
+
+.export-overlay {
+  display: none;
+}
+
+body.is-exporting .export-overlay {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(255, 255, 255, 0.92);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--app-text);
+}
+
+/* ---------------- 编辑器通用小部件 ---------------- */
+
+.ed-section {
+  border-bottom: 1px solid var(--app-border);
+}
+
+.ed-block {
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--app-panel);
+}
+
+.ed-block.is-active {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 2px rgba(47, 85, 151, 0.12);
+}
+
+.ed-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ed-label {
+  font-size: 12px;
+  color: var(--app-muted);
+  margin-bottom: 4px;
+}
+
+.ed-textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-family: inherit;
+  color: var(--app-text);
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.ed-textarea:focus {
+  border-color: var(--app-accent);
+}
+
+.ed-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--app-text);
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  outline: none;
+}
+
+.ed-input:focus {
+  border-color: var(--app-accent);
+}
+
+.ed-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  background: var(--app-pill);
+  color: var(--app-text-2);
+}
+
+.ed-hint {
+  font-size: 12px;
+  color: var(--app-muted);
+}
+
+.drag-handle {
+  cursor: grab;
+  color: var(--app-muted);
+  padding: 0 2px;
+  user-select: none;
+  line-height: 1;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.sortable-ghost {
+  opacity: 0.4;
+}
+
+/* ---------------- 移动端 ---------------- */
+
+.mobile-tabs {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .app-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .app-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-toolbar > * {
+    flex-shrink: 0;
+  }
+
+  .app-toolbar__spacer {
+    display: none;
+  }
+
+  .app-body {
+    flex-direction: column;
+  }
+
+  .editor-panel {
+    width: 100%;
+    border-right: none;
+    border-top: 1px solid var(--app-border);
+    flex: 1;
+  }
+
+  .preview-panel {
+    padding: 12px;
+    flex: 1;
+  }
+
+  .mobile-tabs {
+    display: flex;
+    flex-shrink: 0;
+    background: var(--app-panel);
+    border-top: 1px solid var(--app-border);
+  }
+
+  .mobile-tabs button {
+    flex: 1;
+    height: 44px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--app-muted);
+    cursor: pointer;
+  }
+
+  .mobile-tabs button.is-active {
+    color: var(--app-accent);
+    font-weight: 600;
+  }
+
+  .is-mobile-hidden {
+    display: none !important;
+  }
+}
+
+/* ---------------- 预览点选后的编辑块高亮 ---------------- */
+
+[data-ed-id] {
+  transition: box-shadow 0.25s, background-color 0.25s;
+  border-radius: 8px;
+}
+
+[data-ed-id].is-selected {
+  box-shadow: 0 0 0 2px rgba(47, 85, 151, 0.28);
+  background-color: rgba(47, 85, 151, 0.04);
+}
+
+[data-ed-id].is-flash {
+  animation: ed-flash 1.4s ease-out;
+}
+
+@keyframes ed-flash {
+  0% {
+    box-shadow: 0 0 0 4px rgba(47, 85, 151, 0.55);
+    background-color: rgba(47, 85, 151, 0.14);
+  }
+  100% {
+    box-shadow: 0 0 0 2px rgba(47, 85, 151, 0.28);
+    background-color: rgba(47, 85, 151, 0.04);
+  }
+}
