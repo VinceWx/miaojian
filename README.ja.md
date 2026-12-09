@@ -8,7 +8,7 @@
 
 フロントエンドだけで動く履歴書エディタと A4 組版ツール。実際のページ分割プレビュー、WYSIWYG 編集、印刷できるベクター PDF へのワンクリック書き出し。
 
-**オンライン版：<https://miaojian.gxdq.top/>**
+**オンライン版：<https://vincewx.github.io/miaojian/dist/#/>**
 
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
 
@@ -87,7 +87,7 @@
 
 ## はじめに
 
-環境構築なしで今すぐ試せます：**<https://miaojian.gxdq.top/>**
+環境構築なしで今すぐ試せます：**<https://vincewx.github.io/miaojian/dist/#/>**
 
 必要な環境：Node.js >= 18、pnpm >= 9
 

@@ -8,7 +8,7 @@
 
 純前端的簡歷編輯與 A4 排版工具：真實分頁預覽、所見即所得編輯、一鍵匯出可列印的向量 PDF。
 
-**線上預覽：<https://miaojian.gxdq.top/>**
+**線上預覽：<https://vincewx.github.io/miaojian/dist/#/>**
 
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
 
@@ -87,7 +87,7 @@
 
 ## 快速開始
 
-不想裝環境？直接開啟線上版即可：**<https://miaojian.gxdq.top/>**
+不想裝環境？直接開啟線上版即可：**<https://vincewx.github.io/miaojian/dist/#/>**
 
 環境需求：Node.js >= 18，pnpm >= 9
 

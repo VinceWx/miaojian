@@ -8,7 +8,7 @@
 
 纯前端的简历编辑与 A4 排版工具：真实分页预览、所见即所得编辑、一键导出可打印的矢量 PDF。
 
-**在线预览：<https://miaojian.gxdq.top/>**
+**在线预览：<https://vincewx.github.io/miaojian/dist/#/>**
 
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
 
@@ -87,7 +87,7 @@
 
 ## 快速开始
 
-不想装环境？直接打开在线版即可：**<https://miaojian.gxdq.top/>**
+不想装环境？直接打开在线版即可：**<https://vincewx.github.io/miaojian/dist/#/>**
 
 环境要求：Node.js >= 18，pnpm >= 9
 
